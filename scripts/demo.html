@@ -1,0 +1,57 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra chuột và bàn phím</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#183649;font:16px/1.5 'Segoe UI',sans-serif}
+#shell{margin:3vh auto;width:min(94%,900px)}#stage{position:relative;width:900px;height:580px;transform-origin:top left;background:white;overflow:hidden;border-radius:22px;padding:34px 44px;box-shadow:0 10px 35px #26475d10}
+strong{font-size:13px;letter-spacing:2px;color:#006d5d}h1{font-size:29px;margin:7px 0 4px}p{margin:0 0 16px;color:#527081}
+#box{height:282px;overflow-y:auto;padding:16px 24px;background:#f2f7f8;border:1px solid #d8e5e8;border-radius:13px}
+label{display:block;margin:0 0 7px;font-weight:600}
+.field{height:54px;background:white;white-space:pre-wrap;border:1px solid #acc1cd;padding:11px 16px;border-radius:8px;font-size:19px}
+#desc{height:103px}.field.mark,.field:focus{outline:2px solid #13937e}#rows{height:120px;padding-top:26px;color:#53707e}
+#submit,#again{background:#086655;border:0;border-radius:9px;color:white;padding:12px 23px;font:600 16px 'Segoe UI';cursor:pointer}
+#submit{display:inline-block;margin:21px 0 45px 537px;white-space:nowrap}
+#foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+#stat{font-variant-numeric:tabular-nums;font-size:16px}#line{background:#dbeae9;height:5px;margin-top:23px;border-radius:4px}#bar{height:100%;width:0;background:#00967d}
+#mouse{position:absolute;width:14px;height:14px;pointer-events:none;transform:translate(-50%,-50%);background:#d35019;box-shadow:0 0 0 6px #d3501920;border:2px solid white;border-radius:50%}
+#mouse.down{box-shadow:0 0 0 14px #d3501940}#again{background:#e7f3f1;color:#086655}
+</style>
+<div id="shell"><div id="stage">
+<strong>CHROMIUM · MINH HỌA THAO TÁC</strong>
+<h1>Chuột và bàn phím tiếng Việt</h1>
+<p>Đây là mô phỏng bằng dữ liệu mẫu. Chấm cam biểu thị vị trí con trỏ.</p>
+<div id="box"><label>Tiêu đề</label><div class="field" id="title" >Tiêu đề cũ</div>
+<div id="rows">Cuộn xuống để xem mô tả và nút kiểm tra.</div>
+<label>Mô tả</label><div class="field" id="desc" >Nội dung cũ</div>
+<button id="submit">Kiểm tra xong</button></div>
+<div id="foot"><span id="stat">Chuẩn bị phát lại…</span><button id="again">Phát lại</button></div>
+<div id="line"><div id="bar"></div></div><div id="mouse"></div></div></div><script>
+const trace=[[30,"mousemove","title",420,318,null],[55,"mousemove","title",419,317,null],[80,"mousemove","title",417,314,null],[105,"mousemove","title",414,310,null],[130,"mousemove","title",410,304,null],[155,"mousemove","title",405,297,null],[180,"mousemove","title",399,289,null],[205,"mousemove","title",393,281,null],[230,"mousemove","title",386,272,null],[255,"mousemove","title",379,262,null],[280,"mousemove","title",372,252,null],[305,"mousemove","title",365,242,null],[330,"mousemove","title",358,232,null],[355,"mousemove","title",351,223,null],[380,"mousemove","title",345,215,null],[405,"mousemove","title",339,207,null],[430,"mousemove","title",334,200,null],[455,"mousemove","title",330,194,null],[480,"mousemove","title",327,190,null],[505,"mousemove","title",325,187,null],[530,"mousemove","title",324,186,null],[640,"mousedown","title",324,186,null],[740,"mouseup","title",324,186,null],[750,"click","title",324,186,null],[910,"input","title",null,null,""],[977,"keydown","title",null,null,null],[985,"input","title",null,null,"V"],[1052,"keydown","title",null,null,null],[1060,"input","title",null,null,"Vi"],[1127,"keydown","title",null,null,null],[1135,"input","title",null,null,"Vid"],[1202,"keydown","title",null,null,null],[1210,"input","title",null,null,"Vide"],[1277,"keydown","title",null,null,null],[1285,"input","title",null,null,"Video"],[1352,"keydown","title",null,null,null],[1360,"input","title",null,null,"Video "],[1427,"keydown","title",null,null,null],[1435,"input","title",null,null,"Video m"],[1502,"keydown","title",null,null,null],[1510,"input","title",null,null,"Video mi"],[1577,"keydown","title",null,null,null],[1585,"input","title",null,null,"Video min"],[1652,"keydown","title",null,null,null],[1660,"input","title",null,null,"Video minh"],[1727,"keydown","title",null,null,null],[1735,"input","title",null,null,"Video minh "],[1802,"keydown","title",null,null,null],[1810,"input","title",null,null,"Video minh h"],[1877,"keydown","title",null,null,null],[1885,"input","title",null,null,"Video minh họ"],[1952,"keydown","title",null,null,null],[1960,"input","title",null,null,"Video minh họa"],[2165,"wheel","box",324,186,null],[2166,"scroll","box",null,null,35],[2200,"wheel","box",324,186,null],[2201,"scroll","box",null,null,70],[2235,"wheel","box",324,186,null],[2236,"scroll","box",null,null,105],[2270,"wheel","box",324,186,null],[2271,"scroll","box",null,null,140],[2305,"wheel","box",324,186,null],[2306,"scroll","box",null,null,175],[2340,"wheel","box",324,186,null],[2341,"scroll","box",null,null,210],[2375,"wheel","box",324,186,null],[2376,"scroll","box",null,null,245],[2410,"wheel","box",324,186,null],[2411,"scroll","box",null,null,280],[2445,"wheel","box",324,186,null],[2446,"scroll","box",null,null,315],[2480,"wheel","box",324,186,null],[2481,"scroll","box",null,null,350],[2515,"wheel","box",324,186,null],[2516,"scroll","box",null,null,385],[2550,"wheel","box",324,186,null],[2551,"scroll","box",null,null,420],[2585,"wheel","box",324,186,null],[2586,"scroll","box",null,null,455],[2620,"wheel","box",324,186,null],[2621,"scroll","box",null,null,490],[2655,"wheel","box",324,186,null],[2656,"scroll","box",null,null,525],[2780,"mousemove","desc",324,186,null],[2805,"mousemove","desc",324,186,null],[2830,"mousemove","desc",325,188,null],[2855,"mousemove","desc",326,190,null],[2880,"mousemove","desc",328,193,null],[2905,"mousemove","desc",330,196,null],[2930,"mousemove","desc",332,200,null],[2955,"mousemove","desc",335,204,null],[2980,"mousemove","desc",338,209,null],[3005,"mousemove","desc",341,213,null],[3030,"mousemove","desc",344,218,null],[3055,"mousemove","desc",346,223,null],[3080,"mousemove","desc",349,227,null],[3105,"mousemove","desc",352,232,null],[3130,"mousemove","desc",355,236,null],[3155,"mousemove","desc",357,240,null],[3180,"mousemove","desc",359,243,null],[3205,"mousemove","desc",361,246,null],[3230,"mousemove","desc",362,248,null],[3255,"mousemove","desc",363,250,null],[3280,"mousemove","desc",363,250,null],[3380,"mousedown","desc",363,250,null],[3480,"mouseup","desc",363,250,null],[3490,"click","desc",363,250,null],[3580,"input","desc",null,null,""],[3647,"keydown","desc",null,null,null],[3655,"input","desc",null,null,"Đ"],[3722,"keydown","desc",null,null,null],[3730,"input","desc",null,null,"Đâ"],[3797,"keydown","desc",null,null,null],[3805,"input","desc",null,null,"Đây"],[3872,"keydown","desc",null,null,null],[3880,"input","desc",null,null,"Đây "],[3947,"keydown","desc",null,null,null],[3955,"input","desc",null,null,"Đây l"],[4022,"keydown","desc",null,null,null],[4030,"input","desc",null,null,"Đây là"],[4097,"keydown","desc",null,null,null],[4105,"input","desc",null,null,"Đây là "],[4172,"keydown","desc",null,null,null],[4180,"input","desc",null,null,"Đây là n"],[4247,"keydown","desc",null,null,null],[4255,"input","desc",null,null,"Đây là nộ"],[4322,"keydown","desc",null,null,null],[4330,"input","desc",null,null,"Đây là nội"],[4397,"keydown","desc",null,null,null],[4405,"input","desc",null,null,"Đây là nội "],[4472,"keydown","desc",null,null,null],[4480,"input","desc",null,null,"Đây là nội d"],[4547,"keydown","desc",null,null,null],[4555,"input","desc",null,null,"Đây là nội du"],[4622,"keydown","desc",null,null,null],[4630,"input","desc",null,null,"Đây là nội dun"],[4697,"keydown","desc",null,null,null],[4705,"input","desc",null,null,"Đây là nội dung"],[4772,"keydown","desc",null,null,null],[4780,"input","desc",null,null,"Đây là nội dung "],[4847,"keydown","desc",null,null,null],[4855,"input","desc",null,null,"Đây là nội dung m"],[4922,"keydown","desc",null,null,null],[4930,"input","desc",null,null,"Đây là nội dung mẫ"],[4997,"keydown","desc",null,null,null],[5005,"input","desc",null,null,"Đây là nội dung mẫu"],[5072,"keydown","desc",null,null,null],[5080,"input","desc",null,null,"Đây là nội dung mẫu."],[5300,"mousemove","submit",363,250,null],[5325,"mousemove","submit",365,251,null],[5350,"mousemove","submit",371,253,null],[5375,"mousemove","submit",381,256,null],[5400,"mousemove","submit",394,260,null],[5425,"mousemove","submit",410,265,null],[5450,"mousemove","submit",428,271,null],[5475,"mousemove","submit",448,277,null],[5500,"mousemove","submit",469,284,null],[5525,"mousemove","submit",491,291,null],[5550,"mousemove","submit",514,298,null],[5575,"mousemove","submit",536,306,null],[5600,"mousemove","submit",558,313,null],[5625,"mousemove","submit",579,320,null],[5650,"mousemove","submit",599,326,null],[5675,"mousemove","submit",617,332,null],[5700,"mousemove","submit",633,337,null],[5725,"mousemove","submit",646,341,null],[5750,"mousemove","submit",656,344,null],[5775,"mousemove","submit",662,346,null],[5800,"mousemove","submit",664,347,null],[5900,"mousedown","submit",664,347,null],[6000,"mouseup","submit",664,347,null],[6010,"click","submit",664,347,null]], by=id=>document.getElementById(id), pointer=by('mouse'),box=by('box');
+function fit(){const f=by('shell').clientWidth/900;by('stage').style.transform='scale('+f+')';by('shell').style.height=(580*f)+'px'}
+addEventListener('resize',fit);fit();
+let frame;
+function play(){
+ cancelAnimationFrame(frame);box.scrollTop=0;pointer.className='';pointer.hidden=true;
+ by('title').textContent='Tiêu đề cũ';by('desc').textContent='Nội dung cũ';
+ let idx=0,moves=0,wheels=0,keys=0,clicks=0,start=performance.now();
+ function draw(now){
+ const elapsed=now-start;
+ while(idx<trace.length&&trace[idx][0]<=elapsed){
+ const [,event,id,x,y,value]=trace[idx++];
+ if(event==='mousemove'){moves++;pointer.hidden=false;pointer.style.left=x+'px';pointer.style.top=y+'px'}
+ if(event==='mousedown')pointer.className='down';
+ if(event==='mouseup')pointer.className='';
+ if(event==='click'){clicks++;for(const f of ['title','desc'])by(f).classList.toggle('mark',f===id)}
+ if(event==='wheel')wheels++;
+ if(event==='scroll'&&id==='box')box.scrollTop=value;
+ if(event==='keydown')keys++;
+ if(event==='input'&&['title','desc'].includes(id))by(id).textContent=value;
+ }
+ by('bar').style.width=Math.min(100,100*elapsed/trace[trace.length-1][0])+'%';
+ by('stat').textContent=(idx===trace.length?'Hoàn tất · ':'')+moves+' điểm di chuyển · '+clicks+' lần bấm · '+wheels+' nhịp cuộn · '+keys+' lần nhấn phím';
+ if(idx<trace.length)frame=requestAnimationFrame(draw);
+ }
+ frame=requestAnimationFrame(draw)
+}
+by('again').addEventListener('click',play);play()
+</script></html>
