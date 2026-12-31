@@ -1,6 +1,6 @@
 {
-  "auth": "gh",
+  "auth": "anonymous",
   "branch": "main",
-  "private": true,
+  "private": false,
   "repository": "phamngocthu661-lang/skill-dang-video"
 }

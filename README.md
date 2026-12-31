@@ -2,11 +2,15 @@
 
 ## Cập nhật trên máy đã cài
 
+Kho [phát hành](https://github.com/phamngocthu661-lang/skill-dang-video) được mở công khai. Bạn có thể tải bản cập nhật mà không cần đăng nhập GitHub, cài GitHub CLI hay tạo token.
+
+Nếu máy từng yêu cầu đăng nhập, hãy đóng cửa sổ đăng nhập và mở `config.local.json` tại thư mục chứa `SKILL.md`. Kiểm tra đúng kho `phamngocthu661-lang/skill-dang-video` và nhánh `main`. Đổi hai giá trị thành `"private": false` và `"auth": "anonymous"`. Giữ nguyên các trường khác. Chỉ cần thực hiện một lần trên mỗi máy cũ. Trình cập nhật luôn giữ cấu hình riêng của máy.
+
 Trong thư mục skill đã có trình cập nhật và `config.local.json`, chạy `python -I -B -X utf8 scripts/updater.py update --dry-run` để xem nội dung thay đổi. Khi đã kiểm tra đúng nguồn và phiên bản, chạy `python -I -B -X utf8 scripts/updater.py update`. Trong chat, dùng `$skill-dang-video update --dry-run` hoặc `$skill-dang-video update`. Trình cập nhật chỉ chạy khi được gọi.
 
 ## Hướng dẫn cho Chủ
 
-Giữ một kho GitHub dành riêng cho Core. Đặt `SKILL.md`, `update-manifest.json`, `scripts/` ngay ở gốc kho. Chọn kho Private cho nội bộ, giới hạn người được ghi và bảo vệ nhánh nhân viên sử dụng. Người được phép đẩy mã lên nhánh phát hành có thể thay đổi chương trình chạy trên máy nhân viên. SHA-256 phát hiện tải sai tệp, quyền kiểm soát kho quyết định độ tin cậy của bản phát hành.
+Giữ một kho GitHub dành riêng cho Core. Đặt `SKILL.md`, `update-manifest.json`, `scripts/` ngay ở gốc kho. Mọi người có thể đọc mã nguồn. Giới hạn người được ghi và bảo vệ nhánh phát hành. Người được phép đẩy mã lên nhánh phát hành có thể thay đổi chương trình chạy trên máy nhân viên. SHA-256 phát hiện tải sai tệp, quyền kiểm soát kho quyết định độ tin cậy của bản phát hành.
 
 ### Xuất bản lần đầu và các lần sửa
 
@@ -85,20 +89,18 @@ if (!(Test-Path -LiteralPath config.local.json)) { Copy-Item config.example.json
 if (!(Test-Path -LiteralPath update_preserve.json)) { Copy-Item update_preserve.example.json update_preserve.json }
 ~~~
 
-3. Điền `config.local.json` theo thông tin do chủ cung cấp. Ví dụ kho nội bộ dưới đây dùng nhánh main. Chỉ đặt `private` thành `false` nếu kho công khai.
+3. Xác nhận `config.local.json` dùng đúng kho công khai như mẫu sau.
 
 ~~~json
 {
-  "repository": "phamngocthu661-lang/skill-dang-video",
+  "auth": "anonymous",
   "branch": "main",
-  "private": true,
-  "auth": "gh"
+  "private": false,
+  "repository": "phamngocthu661-lang/skill-dang-video"
 }
 ~~~
 
-Với cấu hình trên, chạy `gh auth status --hostname github.com` để kiểm tra tài khoản của máy có quyền đọc kho. Nếu cần, dùng `gh auth login --hostname github.com`. Trình cập nhật dùng GitHub CLI để đọc dữ liệu, không lưu mã đăng nhập trong cấu hình. Mỗi máy dùng tài khoản riêng được cấp quyền đọc.
-
-Nếu muốn dùng token thay cho GitHub CLI, đổi giá trị `auth` thành `token` cho kho riêng. Tạo token GitHub fine-grained chỉ cho kho này, cấp Contents ở mức Read-only. Đặt token trong biến môi trường `SKILL_GITHUB_TOKEN` hoặc tệp `.env` ở gốc skill với một dòng `SKILL_GITHUB_TOKEN=GIÁ_TRỊ_THẬT`. Không dán token vào chat, không gửi cho người khác. Biến môi trường có ưu tiên cao hơn tệp. Chế độ anonymous dành cho kho công khai không gửi token.
+Chế độ `anonymous` không gửi token. Nếu GitHub báo hết hạn mức API, đợi đến khi hạn mức được cấp lại rồi thử lại. Bạn cũng có thể sử dụng `"auth": "gh"` nếu đã đăng nhập GitHub CLI và muốn dùng hạn mức của tài khoản.
 
 4. Trong `update_preserve.json`, có thể thêm tên tệp, mẫu như `examples/*.jsonl` hay thư mục kết thúc bằng `/` vào mảng `preserve`. Quy tắc mặc định vẫn có hiệu lực. Nếu bản phát hành muốn thay đổi tệp Core được bảo vệ hoặc đã sửa tại máy, toàn bộ cập nhật sẽ dừng để bạn xử lý. Cấu hình cá nhân, hồ sơ Agent và dữ liệu trong `data/` không thuộc Core.
 
